@@ -44,7 +44,7 @@ require __DIR__ . '/includes/header.php';
 <section class="hero" id="home" aria-label="Introduction">
     <div class="container hero-grid">
         <div class="hero-content">
-            <span class="hero-brand hero-pop" style="--i:0"><strong><?= e($company['short_name']) ?></strong> <?= e($company['brand_sub']) ?></span>
+            <span class="hero-brand hero-pop" style="--i:0"><span><strong><?= e($company['short_name']) ?></strong> <?= e($company['brand_sub']) ?></span></span>
             <h1 class="hero-title">
                 <?php
                 // Each word pops in one after the other (--i = order).
