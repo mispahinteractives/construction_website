@@ -29,10 +29,9 @@ $nav = [
 <meta property="og:description" content="<?= e(excerpt($page['description'], 200)) ?>">
 <meta property="og:image" content="<?= e(preg_match('#^https?://#', $page['image']) ? $page['image'] : absolute_url($page['image'])) ?>">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="icon" href="<?= e(url('assets/images/favicon.png')) ?>" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="<?= e(url('assets/images/favicon.svg')) ?>" type="image/svg+xml">
+<link rel="icon" href="<?= e(url('assets/images/favicon-32.png')) ?>" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="<?= e(url('assets/images/apple-touch-icon.png')) ?>">
 <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
 <?php if (!empty($page['preload'])): ?><link rel="preload" as="image" href="<?= e(img_src($page['preload'])) ?>" fetchpriority="high"><?php endif; ?>
 </head>

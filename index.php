@@ -44,15 +44,20 @@ require __DIR__ . '/includes/header.php';
 <section class="hero" id="home" aria-label="Introduction">
     <div class="container hero-grid">
         <div class="hero-content">
-            <span class="eyebrow hero-fade"><?= e($company['name']) ?></span>
-            <h1>
-                <span class="line"><span>Building Your Vision,</span></span>
-                <span class="line"><span>Creating Your <em>Future</em></span></span>
+            <span class="hero-brand hero-pop" style="--i:0"><strong><?= e($company['short_name']) ?></strong> <?= e($company['brand_sub']) ?></span>
+            <h1 class="hero-title">
+                <?php
+                // Each word pops in one after the other (--i = order).
+                $words = [['Building', 'Your', 'Vision,'], ['Creating', 'Your', '<em>Future</em>']];
+                $n = 1;
+                foreach ($words as $li => $line): ?>
+                    <span class="hero-title-line"><?php foreach ($line as $w): ?><span class="w" style="--i:<?= $n++ ?>"><?= $w ?></span> <?php endforeach; ?></span>
+                <?php endforeach; ?>
             </h1>
-            <p class="hero-lead hero-fade d1">Quality homes, commercial buildings and interiors — designed, built and delivered on time.</p>
-            <div class="hero-actions hero-fade d2">
-                <a class="btn btn-primary" href="#contact">Get a Free Quote <?= icon('arrow-right') ?></a>
-                <a class="btn btn-outline" href="#projects">View Our Projects</a>
+            <p class="hero-lead hero-rise" style="--i:8">Quality homes, commercial buildings and interiors — designed, built and delivered on time.</p>
+            <div class="hero-actions">
+                <a class="btn hero-btn hero-btn-primary hero-pop" style="--i:9" href="#contact">Get a Free Quote <span class="hero-btn-icon"><?= icon('arrow-right') ?></span></a>
+                <a class="btn hero-btn hero-btn-light hero-pop" style="--i:10" href="#projects"><?= icon('images') ?> View Our Projects</a>
             </div>
         </div>
         <div class="hero-figure hero-fade d1">

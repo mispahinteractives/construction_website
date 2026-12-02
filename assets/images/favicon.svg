@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- CRR Enterprises favicon: the mirrored "RR" monogram (same shape as logo_mark()) on the brand yellow -->
+  <rect width="64" height="64" rx="15" fill="#f5b400"/>
+  <g transform="translate(7 15.5) scale(.5)" fill="none" stroke="#111315" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M46 4V60M46 4H25a14 14 0 0 0 0 28h21M33 32 9 60"/>
+    <path d="M54 4V60M54 4h21a14 14 0 0 1 0 28H54M67 32l24 28"/>
+  </g>
+</svg>
