@@ -52,7 +52,7 @@ require __DIR__ . '/includes/header.php';
             <p class="hero-lead hero-fade d1">Quality homes, commercial buildings and interiors — designed, built and delivered on time.</p>
             <div class="hero-actions hero-fade d2">
                 <a class="btn btn-primary" href="#contact">Get a Free Quote <?= icon('arrow-right') ?></a>
-                <a class="btn btn-outline-light" href="#projects">View Our Projects</a>
+                <a class="btn btn-outline" href="#projects">View Our Projects</a>
             </div>
         </div>
         <div class="hero-figure hero-fade d1">
