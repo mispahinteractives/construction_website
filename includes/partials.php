@@ -224,7 +224,7 @@ function scatter_art(array $names): void
                 $bandTop + mt_rand(0, (int) max(0, $bandSize - 22)),   // somewhere inside its band
                 mt_rand(0, 1) ? mt_rand(6, 24) : -mt_rand(6, 24),      // tilt
                 mt_rand(62, 98),                                       // size
-                mt_rand(0, 60) / 10                                    // float animation offset
+                mt_rand(0, 20) / 10                                    // when it pops within the 2 s cycle
             );
             printf(
                 '<img class="scatter-item is-%s" src="%s" alt="" loading="lazy" decoding="async" style="%s">',

@@ -24,6 +24,17 @@ in `includes/partials.php`). They are hidden on phones.
 `projects.php` and `project.php?slug=…` redirect to the matching section. The admin dashboard
 is at `admin/`.
 
+### Static `index.html`
+
+`index.html` is a static copy of the page. Open it directly in a browser, or upload it with the
+`assets/` and `uploads/` folders to any plain HTML host. Its contact form opens the visitor's
+e-mail app, because there is no PHP to save enquiries. It is a snapshot: after changing content in
+the admin dashboard, regenerate it (XAMPP must be running):
+
+    /Applications/XAMPP/bin/php tools/export-html.php
+
+On the PHP server, `index.php` is still served first and works as before.
+
 ## Admin dashboard (`/admin/`)
 
 - Secure login (hashed passwords, rate-limited attempts, session timeout, CSRF protection)

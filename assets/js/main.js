@@ -366,6 +366,18 @@
         spySections.forEach((sec) => spy.observe(sec));
     }
 
+    /* ---------- Static index.html: new random tilt/size/position for the illustrations on every visit ---------- */
+    if (document.documentElement.hasAttribute('data-static')) {
+        const rnd = (min, max) => min + Math.random() * (max - min);
+        $$('.scatter-item').forEach((img) => {
+            const y = parseFloat(img.style.getPropertyValue('--y')) || 20;
+            img.style.setProperty('--x', rnd(0.4, 3).toFixed(1) + '%');
+            img.style.setProperty('--y', Math.min(86, Math.max(4, y + rnd(-6, 6))).toFixed(1) + '%');
+            img.style.setProperty('--r', ((Math.random() < 0.5 ? -1 : 1) * rnd(6, 24)).toFixed(0) + 'deg');
+            img.style.setProperty('--s', rnd(62, 98).toFixed(0) + 'px');
+        });
+    }
+
     /* ---------- Contact form validation & AJAX submit ---------- */
     const form = $('#contactForm');
     if (form) {
@@ -407,6 +419,17 @@
             if (results.includes(false)) {
                 const first = $('.field.is-invalid input, .field.is-invalid textarea', form);
                 if (first) first.focus();
+                return;
+            }
+            // Static index.html (no PHP): open the visitor's e-mail app with the message filled in.
+            if (form.dataset.mailto) {
+                const v = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
+                const body = 'Name: ' + v('name') + '\nE-mail: ' + v('email') + '\nPhone: ' + v('phone') +
+                    '\nService: ' + (v('service') || '-') + '\n\n' + v('message');
+                window.location.href = 'mailto:' + form.dataset.mailto +
+                    '?subject=' + encodeURIComponent('Quote request from ' + v('name')) +
+                    '&body=' + encodeURIComponent(body);
+                showAlert('success', 'Your e-mail app has opened with your message. Please press <strong>Send</strong> there, or chat with us on WhatsApp.');
                 return;
             }
             const label = submit.innerHTML;

@@ -834,19 +834,32 @@ section[id] { scroll-margin-top: 70px; }
     position: absolute; top: var(--y); width: var(--s); height: auto;
     rotate: var(--r);
     filter: drop-shadow(0 10px 14px rgba(17, 19, 21, .16));
-    animation: scatterFloat 7s ease-in-out infinite; animation-delay: var(--d);
+    transform-origin: 50% 100%; /* pop up from its base */
+    animation: scatterPop 2s cubic-bezier(.3, .7, .4, 1) infinite; animation-delay: var(--d);
 }
 .scatter-item.is-left { left: var(--x); }
 .scatter-item.is-right { right: var(--x); }
-@keyframes scatterFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+/* Every 2 seconds: a small squash, a bouncy pop up, then rest (each item has its own random delay) */
+@keyframes scatterPop {
+    0%        { scale: 1;    translate: 0 0; }
+    6%        { scale: .84;  translate: 0 3px; }
+    15%       { scale: 1.24; translate: 0 -16px; }
+    23%       { scale: .94;  translate: 0 0; }
+    29%       { scale: 1.05; translate: 0 -3px; }
+    35%, 100% { scale: 1;    translate: 0 0; }
+}
 @media (prefers-reduced-motion: reduce) { .scatter-item { animation: none; } }
 @media (max-width: 1400px) { .scatter-item { width: calc(var(--s) * .78); } }
+/* Phones and tablets have no side margins: use the empty space above and below each
+   section's content instead (sections keep at least 80px padding), alternating top / bottom
+   so the illustrations never cover text. */
 @media (max-width: 1100px) {
-    .scatter-item { width: 48px; opacity: .9; }
-    .scatter-item.is-left { left: -12px; }
-    .scatter-item.is-right { right: -12px; }
+    .scatter-item { width: calc(var(--s) * .55); }
+    .scatter-item:nth-child(odd) { top: 12px; bottom: auto; }
+    .scatter-item:nth-child(even) { top: auto; bottom: 12px; }
+    .scatter-item.is-left { left: calc(4% + var(--x) * 4); }
+    .scatter-item.is-right { right: calc(4% + var(--x) * 4); }
 }
-@media (max-width: 900px) { .scatter { display: none; } } /* no side margins on phones: keep the text clear */
 
 /* About: vision / mission and founder */
 .vm-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0 24px; }
