@@ -29,9 +29,10 @@ $nav = [
 <meta property="og:description" content="<?= e(excerpt($page['description'], 200)) ?>">
 <meta property="og:image" content="<?= e(preg_match('#^https?://#', $page['image']) ? $page['image'] : absolute_url($page['image'])) ?>">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="icon" href="<?= e(url('assets/images/favicon.svg')) ?>" type="image/svg+xml">
-<link rel="icon" href="<?= e(url('assets/images/favicon-32.png')) ?>" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="<?= e(url('assets/images/apple-touch-icon.png')) ?>">
+<link rel="icon" href="<?= e(url('favicon.ico')) ?>?v=3" sizes="any">
+<link rel="icon" href="<?= asset('images/favicon.svg') ?>" type="image/svg+xml">
+<link rel="icon" href="<?= asset('images/favicon-32.png') ?>" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="<?= asset('images/apple-touch-icon.png') ?>">
 <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
 <?php if (!empty($page['preload'])): ?><link rel="preload" as="image" href="<?= e(img_src($page['preload'])) ?>" fetchpriority="high"><?php endif; ?>
 </head>

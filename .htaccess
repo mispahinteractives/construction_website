@@ -4,6 +4,9 @@
 Options -Indexes
 DirectoryIndex index.php index.html
 
+# Favicon file type
+AddType image/x-icon .ico
+
 # Block internal files
 <FilesMatch "(^\.|\.(sql|md|log|ini|lock)$|^config(\.local)?\.php$|^seed\.php$|^_init\.php$)">
     Require all denied

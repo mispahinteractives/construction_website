@@ -62,9 +62,10 @@ $flashes = get_flashes();
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin Login · <?= e(config('company.name')) ?></title>
-<link rel="icon" href="<?= e(url('assets/images/favicon.svg')) ?>" type="image/svg+xml">
-<link rel="icon" href="<?= e(url('assets/images/favicon-32.png')) ?>" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="<?= e(url('assets/images/apple-touch-icon.png')) ?>">
+<link rel="icon" href="<?= e(url('favicon.ico')) ?>?v=3" sizes="any">
+<link rel="icon" href="<?= asset('images/favicon.svg') ?>" type="image/svg+xml">
+<link rel="icon" href="<?= asset('images/favicon-32.png') ?>" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="<?= asset('images/apple-touch-icon.png') ?>">
 <link rel="stylesheet" href="<?= asset('css/admin.css') ?>">
 </head>
 <body class="auth-page">
